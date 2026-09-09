@@ -47,7 +47,8 @@ personal-website/
 │   ├── 2026-01-01-welcome.md                           # 公开 · 置底（显示「2026-春」）
 │   ├── 2026-06-12-umpolung.md                          # 公开 · 有机化学H1研讨课（course 徽章）
 │   ├── 2026-07-20-ai4s-compound-c-nmr-analysis.md      # 公开 · AI4S交叉实践课（course 徽章）
-│   └── 2026-08-26-browser-plugins.md                   # 公开 · 咪咕/爱奇艺防剧透插件
+│   ├── 2026-08-26-browser-plugins.md                   # 公开 · 咪咕/爱奇艺防剧透插件
+│   └── 2026-09-10-python-20-days.md                    # 公开 · 20天Python学习感想+3个里程碑折叠代码
 ├── assets/
 │   ├── css/style.css       # 全站样式（主题变量、splash、卡片、彩蛋样式）
 │   └── images/
