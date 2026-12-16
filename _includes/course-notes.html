@@ -1,0 +1,11 @@
+<section class="section-block container" id="notes">
+  <h2 class="section-title">📚 {% if page.lang == 'en' %}Course Notes{% else %}课程笔记{% endif %}</h2>
+  <div class="course-list">
+    <a href="{{ '/notes/marxism/' | relative_url }}">
+      {% if page.lang == 'en' %}Basic Principles of Marxism{% else %}马克思主义基本原理{% endif %}
+    </a>
+    <a href="{{ '/mlchem-notes/' | relative_url }}">
+      {% if page.lang == 'en' %}Machine Learning and Its Applications in Chemistry{% else %}机器学习及其在化学中的应用{% endif %}
+    </a>
+  </div>
+</section>

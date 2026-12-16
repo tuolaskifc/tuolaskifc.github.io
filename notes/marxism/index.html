@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马克思主义基本原理 · 课程笔记</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4f8f9; --white: #fff; --ink: #162d40; --muted: #456074;
+  --rule: #c9d9e0; --accent: #086560; --wash: #e3f1ee; --header: #102e43;
+  font-family: "Source Sans 3", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #13817b; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; background: var(--white); padding: .7rem; }
+.skip:focus { top: .6rem; }
+.frame { max-width: 1470px; min-height: 100vh; margin: auto; display: grid; grid-template-columns: 304px minmax(0, 1fr); }
+.sidebar {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto;
+  background: #e9f0f3; border-right: 1px solid var(--rule); padding: 28px 23px;
+}
+.sidebar h2 { margin: 0 0 14px; font-size: 1rem; }
+.lectures { display: grid; gap: 4px; }
+.lectures a {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: baseline;
+  line-height: 1.55; padding: 11px 8px 11px 10px; border-left: 3px solid transparent;
+  text-decoration: none; color: var(--ink); font-size: .92rem;
+}
+.lectures .mark { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.lectures a:hover { background: #f6fafb; }
+.lectures a[aria-current] { background: var(--white); border-left-color: var(--accent); font-weight: 700; }
+.lectures a[aria-current] .mark { color: var(--accent); }
+.masthead {
+  padding: 43px clamp(28px, 5.5vw, 90px) 36px; color: var(--white); background: var(--header);
+  border-bottom: 5px solid #7bc1ba;
+}
+h1, .chapter h2 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  font-weight: 700; letter-spacing: .02em;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 3.15rem); line-height: 1.22; margin: 0 0 14px; }
+.masthead p { margin: 0; color: #deeaf1; font-size: .95rem; line-height: 1.7; }
+.reading { max-width: 920px; padding: 0 clamp(24px, 5.5vw, 90px) 35px; }
+.chapter { font-size: 1.02rem; line-height: 1.85; padding: 40px 0 28px; scroll-margin-top: 16px; }
+.chapter h2 { font-size: clamp(1.55rem, 3.2vw, 2.35rem); line-height: 1.34; margin: 7px 0 17px; overflow-wrap: anywhere; }
+.chapter .lecture-number { color: var(--accent); font-size: .86rem; font-weight: 700; }
+.chapter h3 { font-size: 1.19rem; line-height: 1.45; margin: 2em 0 .65em; scroll-margin-top: 14px; }
+.chapter p { margin: .72em 0; overflow-wrap: anywhere; }
+.chapter blockquote { margin: 0 0 16px; border-left: 3px solid #7bc1ba; padding: 9px 14px; background: var(--wash); }
+.chapter blockquote p { margin: 0; }
+.chapter li { padding-left: .12em; margin: .45em 0; }
+.chapter ul, .chapter ol { padding-left: 1.58em; }
+.chapter .source { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; line-height: 1.55; }
+.jump a { display: inline-block; padding: 3px 0; }
+.table-wrap { overflow: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; background: var(--white); font-size: .95em; }
+th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { background: var(--wash); }
+td:first-child { min-width: 5.25em; }
+.questions { margin-top: 34px; border-top: 2px solid var(--rule); }
+.questions-bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 14px 0 12px; }
+.questions .questions-bar h3 { margin: 0; }
+button { font: inherit; }
+.toggle { border: 1px solid var(--rule); background: var(--white); color: var(--accent); padding: 4px 10px; font-size: .85rem; border-radius: 4px; cursor: pointer; }
+.toggle:hover { background: var(--wash); }
+.question-source { padding: 0 12px; }
+details { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; margin: 10px 0; }
+summary { cursor: pointer; padding: 12px 15px; color: var(--ink); font-weight: 650; line-height: 1.7; }
+summary::marker { color: var(--accent); }
+summary:hover { background: var(--wash); }
+details[open] summary { border-bottom: 1px solid var(--rule); }
+.answer { padding: 1px 15px 8px; }
+@media (max-width: 900px) {
+  .frame { grid-template-columns: 246px minmax(0, 1fr); }
+  .sidebar { padding-inline: 15px; }
+}
+@media (max-width: 700px) {
+  .frame { display: flex; flex-direction: column; }
+  .sidebar { order: 1; position: static; height: auto; width: 100%; border: 0; border-bottom: 1px solid var(--rule); padding: 17px 19px; }
+  .content { display: contents; }
+  .masthead { order: 0; padding: 25px 20px; }
+  .reading { order: 2; width: 100%; padding-inline: 19px; }
+  .lectures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lectures a { display: block; padding: 8px 5px 8px 8px; font-size: .82rem; }
+  .lectures .mark { display: block; margin-bottom: 2px; }
+  .chapter { font-size: .98rem; padding-top: 28px; }
+}
+@media print {
+  .frame, .content { display: block; }
+  .sidebar, .skip, .jump, .toggle { display: none; }
+  .masthead { background: white; color: black; padding: 0; }
+  .masthead p { color: black; }
+  .reading { padding: 0; max-width: none; }
+  .chapter h2, .chapter h3 { break-after: avoid; }
+}
+
+</style>
+</head>
+<body>
+<a href="#notes" class="skip">跳过目录</a>
+<div class="frame">
+  <aside class="sidebar" aria-labelledby="course-toc">
+    <h2 id="course-toc">课程目录</h2>
+    <nav class="lectures" aria-label="课程目录">
+      <a href="#lecture-1"><span class="mark">第1讲</span><span>马克思恩格斯与马克思主义的主题</span></a>
+<a href="#lecture-2"><span class="mark">第2讲</span><span>何谓哲学，哲学何为</span></a>
+<a href="#lecture-3"><span class="mark">第3讲</span><span>传统西方哲学与马克思主义的出场</span></a>
+<a href="#lecture-4"><span class="mark">第4讲</span><span>实践与马克思哲学革命</span></a>
+<a href="#lecture-5"><span class="mark">第5讲</span><span>历史发展的哲学反思（上）</span></a>
+<a href="#lecture-6"><span class="mark">第6讲</span><span>历史发展的哲学反思（下）</span></a>
+<a href="#lecture-7"><span class="mark">第7讲</span><span>马克思的商品价值理论</span></a>
+<a href="#lecture-8"><span class="mark">第8讲</span><span>马克思的自由观</span></a>
+<a href="#exam-review"><span class="mark">期末</span><span>唯物史观复习</span></a>
+    </nav>
+  </aside>
+  <div class="content">
+    <header class="masthead">
+      <h1>马克思主义基本原理</h1>
+      <p>李成旺 · 2026 秋季学期周四班 · 课程笔记</p>
+    </header>
+    <main class="reading" id="notes">
+      
+<section class="chapter" id="lecture-1" aria-labelledby="lecture-1-title">
+  <span class="lecture-number">第1讲</span>
+  <h2 id="lecture-1-title">马克思恩格斯人生历程与马克思主义的主题</h2>
+  <blockquote><p>从《莱茵报》的林木盗窃法争论，到《资本论》对剩余价值的分析，贯穿两人研究的是同一个问题：人的自由发展需要什么现实条件？</p></blockquote>
+  <nav class="jump" aria-label="第1讲小节"><a href="#lecture-1-part-1">从现实争论进入社会研究</a><a href="#lecture-1-part-2">三个组成部分与共同主题</a><a href="#lecture-1-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-1-part-1">从现实争论进入社会研究</h3>
+<p>19 世纪欧洲各国的发展并不同步。英国工业革命使资本主义生产关系日益显明，法国革命突出政治权利和制度变革，德国则以哲学的方式集中讨论现代社会问题。马克思恩格斯的思想同时回应了这些社会经验。理解经典文本时，可以先问作者在回应哪一种现实冲突，再问他为什么选用特定的概念。〔课件第19–21页〕</p>
+<ul><li><strong>从法律条文看到物质利益。</strong> 马克思在《莱茵报》讨论捡拾枯枝被界定为盗窃的问题。条文同时牵涉森林所有者的财产权与穷人赖以生活的习惯权利。由此产生新的研究问题：国家和法律所处理的利益冲突是怎样形成的？要解剖市民社会，研究便要进入政治经济学。</li><li><strong>从政治权利进入劳动关系。</strong> 《1844年经济学哲学手稿》分析异化劳动的四个方面：劳动产品成为支配劳动者的外在力量，劳动过程成为外在的谋生手段，自由自觉的类生活受压缩，人与人的关系也随之异化。这使解放问题具体到劳动过程及其社会条件。</li><li><strong>把批判发展为历史研究。</strong> 《关于费尔巴哈的提纲》和《德意志意识形态》从感性的实践、物质生产和交往解释人的社会生活。《共产党宣言》讨论阶级关系与解放使命，《资本论》进一步分析资本主义生产方式自身的运动。</li><li><strong>恩格斯的调查与合作。</strong> 恩格斯在英国考察工业生产及工人生活，通过《英国工人阶级状况》把工人的住房、劳动与健康问题放回工业社会来解释。他同马克思长期合作，并在马克思逝世后整理出版《资本论》第二、三卷。〔课件第22–37页，恩格斯生平为补充背景〕</li></ul>
+<h3 id="lecture-1-part-2">三个组成部分与共同主题</h3>
+<p><strong>马克思主义</strong>是马克思和恩格斯创立、后来在实践中继续发展的理论体系。哲学提供理解现实的人及其社会实践的方法，政治经济学解释商品、资本和雇佣劳动等历史性关系，科学社会主义研究无产阶级和人类解放的现实条件和路径。恩格斯在马克思墓前讲话中突出两项发现：人类历史的发展规律，以及通过剩余价值揭示的资本主义生产方式的特殊运动规律。〔课件第35–47页〕</p>
+<p>课上的主题表述是<strong>每个人的自由发展</strong>。《共产党宣言》用自由人的联合体说明个人发展与共同发展的关系。个人发挥能力需要教育、时间、物质资料和社会交往等条件，这些条件要在共同的社会生活中获得。理解自由时，既要追问个人有哪些现实选择，也要追问这些选择的条件由谁创造、如何分配。</p>
+  <section class="questions" aria-labelledby="lecture-1-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-1-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-1-answers" hidden>展开本讲答案</button>
+    </div>
+    
+    <div id="lecture-1-answers"><details id="lecture-1-question-1"><summary>1. 了解马克思恩格斯的人生经历将带给我们何种有益启示？</summary><div class="answer"><p><strong>参考解答</strong>　可以用两段具体经历组织答案。青年马克思在择业作文中把个人成长同人类幸福联系起来。此后在《莱茵报》面对林木盗窃法争论，他从穷人的生计重新理解财产权和国家立法，这说明价值关怀如何转化为可研究的现实问题。恩格斯实地考察英国工人的处境，并把调查结果写成对工业社会的系统研究，体现了材料、判断和行动如何相互校验。</p>
+<p>对自己的启发是，把专业所学同具体社会需要联系起来，在调查和论证中形成独立判断。比如讨论一种制度安排是否公平，可以找出它涉及哪些人、他们实际上有什么选择，再检验自己的判断能否解释各方的处境。</p></div></details>
+<details id="lecture-1-question-2"><summary>2. 马克思主义理论的主题是什么？</summary><p class="source question-source">以上两个问题可参见[德]海因里希·格姆科夫等：《马克思传》，易廷镇等译，人民出版社2000年版。也可以参见其他版本的马克思恩格斯传记。</p><div class="answer"><p><strong>参考解答</strong>　按课堂表述，主题是<strong>每个人的自由发展</strong>，实践指向无产阶级和全人类的解放。这里的自由包含在现实社会关系中发展才能、参与共同生活的能力。《共产党宣言》说，每个人的自由发展是一切人的自由发展的条件。个人的自由同共同体所能提供的条件相连。唯物史观解释这些条件如何形成与改变，剩余价值理论揭示资本主义生产中的结构性制约，科学社会主义则讨论解放的主体、条件和路径。</p></div></details>
+<details id="lecture-1-question-3"><summary>3. 如何把握社会发展史与自然发展史的根本差异？</summary><p class="source question-source">参见恩格斯：《路德维希·费尔巴哈和德国古典哲学的终结》，《马克思恩格斯文集》第4卷，人民出版社2009年版，第301-302页。</p><div class="answer"><p><strong>参考解答</strong>　恩格斯指出，撇开人对自然的反作用，自然界的一般规律通过没有意识的力量相互作用表现出来。社会历史中的活动者则具有意识，会出于利益、激情或判断追求目的。这是两类发展史的根本差异。</p>
+<p>有目的的是具体行动者。各人的目的会冲突，手段会受既有条件限制，实际结果往往超出个人预期。社会历史的<strong>客观规律通过人的有目的活动及其合力实现</strong>。例如，许多企业各自为了维持经营而缩减投资，汇总后可能导致需求进一步下降。解释这种结果，要同时研究行动者的动机、限制行动的条件和行动之间的相互作用。〔恩格斯《路德维希·费尔巴哈和德国古典哲学的终结》，《马克思恩格斯文集》第4卷第301–302页，参考资料 PDF 第41–42页〕</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-2" aria-labelledby="lecture-2-title">
+  <span class="lecture-number">第2讲</span>
+  <h2 id="lecture-2-title">何谓“哲学”？哲学“何为”？</h2>
+  <blockquote><p>哲学从对寻常事物的惊异出发，追问我们认识世界和判断生活时所依据的概念、理由与价值。</p></blockquote>
+  <nav class="jump" aria-label="第2讲小节"><a href="#lecture-2-part-1">从“爱智”到反思、超越和批判</a><a href="#lecture-2-part-2">四种把握世界的方式</a><a href="#lecture-2-part-3">哲学在生活中的作用</a><a href="#lecture-2-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-2-part-1">从“爱智”到反思、超越和批判</h3>
+<p>“哲学”的希腊语词源是<strong>爱智</strong>。这里的“爱”表示持续地追求智慧。亚里士多德用“惊异”解释哲学的起点：感到困惑意味着察觉到自己的无知，从而会把看似显然的事变成问题。课件还强调，闲暇给这种追问提供时间，思想自由使人能质疑已经接受的结论。〔课件第4–18页〕</p>
+<p>哲学可以从人与自然、人与社会、人与自身三类关系发问。例如，怎样理解因果与规律？公平的社会安排需要什么理由？什么样的生活可以称为幸福？<strong>反思性</strong>要求回头审查自己的判断及其前提，<strong>超越性</strong>使人看到既有经验之外的可能，<strong>批判性</strong>要求通过理由判断观念与制度能否成立。</p>
+<h3 id="lecture-2-part-2">四种把握世界的方式</h3>
+<ul><li><strong>常识</strong>来自共同生活经验，借助直观和惯例作出日常判断。哲学会把其中看似不证自明的判断当作需要说明的问题，例如“眼见为实”在什么条件下可靠。</li><li><strong>科学</strong>以经验材料、理论建模、测量和检验等方法解释特定领域的现象。哲学同科学都依靠论证，哲学还进一步追问证据、解释和因果等概念的前提，以及研究成果应当怎样使用。</li><li><strong>宗教</strong>与哲学都可能回应世界起源、苦难和人生意义等问题。课件着重比较宗教对信仰与启示的依赖，以及哲学对理由和可论辩性的要求。〔课件第19–24页〕</li></ul>
+<h3 id="lecture-2-part-3">哲学在生活中的作用</h3>
+<p>课件用“无用之大用”说明哲学的作用。技术知识可以帮助我们以更高的效率完成目标，哲学思考则检查目标是否合理、哪些代价应被纳入考虑。比如，收入能在多大程度上衡量生活是否过得好？回答时需要区分收入提供的物质保障，以及友谊、自主时间、创造和人格尊严的价值。研读经典、辨析论证、回到实践，构成课件讨论的学习路径。〔课件第25–31页〕</p>
+  <section class="questions" aria-labelledby="lecture-2-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-2-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-2-answers" hidden>展开本讲答案</button>
+    </div>
+    
+    <div id="lecture-2-answers"><details id="lecture-2-question-1"><summary>1. 何谓“哲学”？请搜集哲学史上几位哲学家对哲学的定义并进行分析。</summary><div class="answer"><p><strong>参考解答</strong>　哲学可以概括为对世界、知识和人的生活中具有普遍性与根本性的问题所作的理性反思。</p>
+<ul><li><strong>亚里士多德</strong>从惊异和求知解释哲学的发生。人从眼前的困惑出发，逐渐追问事物的根本原因。这一路径说明为什么摆脱无知本身就值得追求。参见《西方哲学原著选读》上卷第119页，课件第12页。</li><li><strong>黑格尔</strong>用“哲学以思想、普遍者为内容”界定哲学。哲学试图在普遍的联系中把握存在，也让思想本身成为考察对象。参见《哲学史讲演录》第1卷第101页，课件第6页。</li><li><strong>康德</strong>用理性需要回答的问题界定哲学的任务。他以“我能够知道什么”“我应该做什么”“我可以希望什么”“人是什么”标示问题范围，分别触及知识的限度、道德义务、实践理性的希望以及人的总体处境。参见课件第8页。</li></ul>
+<p>三人的重心分别是哲学如何发生、怎样把握对象，以及理性有哪些任务和限度。用这三个角度，可以把“爱智”讲成一种具体的思考活动。</p></div></details>
+<details id="lecture-2-question-2"><summary>2. 哲学与常识、科学、宗教等把握世界的方式有何种异同之处？把握世界为什么需要哲学思维？</summary><div class="answer"><p><strong>参考解答</strong>　四种方式都帮助人理解经验并指导生活，区别在于接受判断的根据。<strong>常识</strong>凭共同经验处理日常事务，<strong>科学</strong>以有组织的证据检验关于现象的解释，<strong>宗教</strong>常以信仰、启示及传统回应终极关切，<strong>哲学</strong>则把诸如证据、意义、正当性这些前提本身提交给论证。</p>
+<p>例如，学校用数据决定奖学金分配。经验能提供既往做法，统计分析能检验指标的可靠性，哲学还可以追问应奖励成绩、进步还是克服困难，哪些差异有理由得到不同对待。选用不同的公平标准，会导致不同的政策判断。</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-3" aria-labelledby="lecture-3-title">
+  <span class="lecture-number">第3讲</span>
+  <h2 id="lecture-3-title">传统西方哲学的局限与马克思主义的出场</h2>
+  <blockquote><p>这讲从“两希传统”讨论理性、信仰和自由，再看马克思如何把解放问题落实到社会关系及其改变。</p></blockquote>
+  <nav class="jump" aria-label="第3讲小节"><a href="#lecture-3-part-1">两希传统与近代思想转向</a><a href="#lecture-3-part-2">从思想批判走向现实批判</a><a href="#lecture-3-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-3-part-1">两希传统与近代思想转向</h3>
+<p>课件以<strong>古希腊传统</strong>与<strong>希伯来—犹太—基督教传统</strong>作为两条线索。前一条从自然本原、数与原子等解释，发展到苏格拉底对德性和生活的省察、柏拉图对理念与正义秩序的探求。后一条在神、人和历史的关系中突出自由意志、罪与救赎，使历史和自由成为西方思想的重要问题。中世纪经院哲学运用理性阐述信仰，近代哲学则进一步要求理性独立审查真理主张。〔课件第16–37页〕</p>
+<ul><li><strong>柏拉图</strong>把稳定普遍的理念当作知识的真正对象。认识个别正义行为背后的“正义本身”，使人能够判断现实做法，并据此想象一种正义秩序。课件用《理想国》的分工、教育和哲学王呈现这种思想如何进入政治设计。〔课件第27–33页〕</li><li><strong>近代认识论</strong>讨论普遍可靠的知识如何可能。笛卡尔从方法怀疑出发寻找确实的起点，培根从经验与实验出发，由具体观察逐步提炼较一般的判断。康德通过感性材料与先天认识形式的结合来说明经验知识。〔课件第38–43页〕</li><li><strong>康德与黑格尔的自由问题。</strong> 康德从理性意志的自律解释道德自由。黑格尔把自由放入制度与历史发展中理解，并借“理性的狡计”解释个人目的何以通向超出个人意图的结果。课件批评黑格尔把现实历史最终纳入精神自身的运动。〔课件第44–50页〕</li></ul>
+<h3 id="lecture-3-part-2">从思想批判走向现实批判</h3>
+<p>课件借近代中国由学习技术走向思考制度、文化和社会道路的历程，说明理论的接受与具体的社会处境有关。对马克思而言，人受束缚的条件存在于分工、生产、法律和政治等现实关系中。宗教或观念可以成为社会矛盾的表现，批判需要继续追问它所表达的现实矛盾。对这些关系的改变，有赖于现实的人及其实践。〔课件第8–21、51–55页〕</p>
+<p>课件附录借日本与俄国两个传播路径说明，马克思主义的早期接受带有当时中国的问题意识。回读经典时，可以把一段话放回它所回应的时代、作品和论证中，避免把它直接套成终极答案、固定的因果公式或预设的历史终点。〔课件第56–64页〕</p>
+  <section class="questions" aria-labelledby="lecture-3-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-3-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-3-answers" hidden>展开本讲答案</button>
+    </div>
+    
+    <div id="lecture-3-answers"><details id="lecture-3-question-1"><summary>1. 柏拉图为何认为“理念世界”才是真实的世界？</summary><div class="answer"><p><strong>参考解答</strong>　柏拉图先区分感官经验中的个别事物与可由理性把握的普遍规定。两根木条看起来一样长，换一种精度测量又有差别，但我们仍能借“相等本身”理解并判断这种差别。感性事物处于生成变化之中，理念则具有普遍性和稳定性，可以作为知识的对象，也可以作为评价个别事物的尺度。柏拉图进一步赋予理念以本体论上的优先地位：个别事物因分有或摹仿理念而具有相应规定。于是理念在他那里比其感性实例更真实。</p></div></details>
+<details id="lecture-3-question-2"><summary>2. 康德“绝对命令”的含义及其理论局限。</summary><div class="answer"><p><strong>参考解答</strong>　<strong>绝对命令</strong>是实践理性对理性主体提出的无条件要求。判断一项行为时，要把主观准则设想为人人都能遵守的普遍法则。以虚假许诺为例，如果人人都可以在需要时许下无意履行的诺言，许诺本身就会失去可信度，因此这条准则无法被一致地普遍化。服从自己作为理性主体所立的普遍法则，体现了<strong>意志自律</strong>。</p>
+<p>从课堂的实践批判视角看，形式上的普遍化仍需具体的社会知识来确定事实、责任与义务冲突。道德自主也需要现实的行动条件，例如劳动者是否拥有拒绝不公要求的能力。康德借灵魂不朽与上帝存在讨论德性同相称幸福的可能结合，可以据此批评他对现实中实现这一统一的社会途径论述不足。这些公设讨论的是最高善的可能性，绝对命令的效力来自实践理性。</p></div></details>
+<details id="lecture-3-question-3"><summary>3. 如何看待传统西方哲学的特点与局限。</summary><div class="answer"><p><strong>参考解答</strong>　按课件的分析框架，可从四个倾向作答。第一，<strong>两重世界</strong>使人能够以理念或彼岸尺度反省现实，也可能把价值的实现移向感性世界以外。第二，<strong>推崇理性</strong>推动了论证、知识自主与反思，也可能把抽象理性当成现实历史的根源。第三，<strong>信仰维度</strong>使人正视苦难、希望和历史意义，也可能把解放寄托于超验救赎。第四，<strong>重视个体自我改变</strong>凸显道德人格与自主，也容易低估制度条件对个体行动的限制。这是对若干典型传统的概括。马克思把这些哲学问题放回历史中的生产和交往，研究改变现实关系的可能。</p></div></details>
+<details id="lecture-3-question-4"><summary>4. 马克思恩格斯是如何批判宗教的？</summary><div class="answer"><p><strong>参考解答</strong>　第一步是解释宗教的社会来源。现实生活中支配人的力量以超人间力量的形象出现，宗教由此成为现实苦难的表现，也表达被压迫者对苦难的抗议。第二步是理解它的双重作用。宗教提供慰藉与意义，也可能使人把实现解放的希望寄托到彼岸。恩格斯比较早期基督教与工人运动，看到了两者回应受压迫处境的相似处，同时指出它们设想的解放途径不同。第三步是<strong>从对宗教的批判进入对现实社会的批判</strong>，追问哪些制度和物质条件造成了人需要这种慰藉的处境，并通过社会实践改变这些条件。</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-4" aria-labelledby="lecture-4-title">
+  <span class="lecture-number">第4讲</span>
+  <h2 id="lecture-4-title">实践与马克思哲学革命</h2>
+  <blockquote><p>哲学基本问题追问思维与存在的关系。马克思把实践放在中心，由此说明人如何认识世界、创造社会关系并改变自己的生活条件。</p></blockquote>
+  <nav class="jump" aria-label="第4讲小节"><a href="#lecture-4-part-1">哲学基本问题与“在先”的两种含义</a><a href="#lecture-4-part-2">实践与全面生产</a><a href="#lecture-4-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-4-part-1">哲学基本问题与“在先”的两种含义</h3>
+<p>恩格斯把思维和存在的关系作为哲学基本问题。按课件的分析，可以从<strong>本体论</strong>问世界的本原是什么，从<strong>知识论</strong>问对象以什么概念与形式进入知识，从<strong>认识论</strong>问我们的思维能否认识现实。认识以感觉和概念为中介，这个命题回答的是认识的条件。由此推到事物只在被感知时才存在，就跨到了本体论判断。〔课件第6–29页〕</p>
+<p>客观唯心主义把某种超个人的精神或理念当作世界本原，课件以黑格尔为例。主观唯心主义把世界的存在同主体的感觉或观念联系起来，课件以贝克莱为例。传统唯物主义坚持自然的先在性，费尔巴哈等旧唯物主义者主要从直观的对象理解现实，较少说明主体的实践如何参与认识和社会生活。康德强调认识的先天形式和界限。恩格斯以实验与工业回应不可知论：人能在掌握条件后再现过程，可以在这种操作中检验理解。〔课件第9–28页〕</p>
+<h3 id="lecture-4-part-2">实践与全面生产</h3>
+<p><strong>实践</strong>是现实的人在客观条件中进行的有目的、社会性的物质活动。它有客观现实性，因为人必须使用真实的材料和手段；有自觉能动性，因为人可以预设目标、选择方案并修正它；有社会历史性，因为工具、协作和知识都是历史积累的结果。人通过实践得到认识材料，也能借实际结果检验和发展认识。〔课件第30–33、43–44页〕</p>
+<ol><li><strong>物质生活资料的生产</strong>提供吃、穿、住等生活条件，是社会延续的基础。</li><li><strong>新需要的产生</strong>意味着满足旧需要取得的能力、工具与经验会打开新的活动领域。</li><li><strong>人的生产</strong>涉及生命的延续、家庭与代际关系。</li><li><strong>精神生产</strong>形成知识、观念、艺术与制度观念，并依赖一定的交往和表达方式。</li><li><strong>社会关系的生产</strong>意味着人们在生产产品时，也形成或再生产所有权、分工、交换和合作等关系。〔课件第34–42页〕</li></ol>
+<p>这五个方面相互作用。比如，校内共享实验设备既需要经费和设施，也需要培训与知识共享，还会形成预约、维护、协作等关系。设备扩大实验能力，新实验又带来新的技术需求。</p>
+  <section class="questions" aria-labelledby="lecture-4-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-4-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-4-answers" hidden>展开本讲答案</button>
+    </div>
+    
+    <div id="lecture-4-answers"><details id="lecture-4-question-1"><summary>1. 试比较马克思主义理论与传统西方哲学对“哲学基本问题”解读的差异。</summary><div class="answer"><p><strong>参考解答</strong>　传统哲学通常从世界本原或知识确定性出发，问精神与物质谁更根本、思维能否把握存在。一些唯心主义体系强调主体或理念的能动作用，旧唯物主义坚持外部世界的客观性，却容易把主体理解为观看现成世界的人。马克思承认客观条件的制约，同时把现实的、感性的实践作为主体与客体相互作用的中介。人能在实践中检验认识、改造对象，也能改变认识所依赖的社会条件。落实到历史领域，就是从社会存在和生产方式解释社会意识，并研究思想如何经由人的活动影响社会。</p></div></details>
+<details id="lecture-4-question-2"><summary>2. 请比较“逻辑在先”和“时间在先”。</summary><div class="answer"><p><strong>参考解答</strong>　<strong>逻辑在先</strong>说的是说明、推理或认识中的依赖关系。例如，判断某个三角形是等边三角形，需要先有判定标准，这里的“先”是逻辑上的。<strong>时间在先</strong>说的是实际发生的先后，例如岩石早于人类建立的矿物分类而存在。研究对象要经过感觉、概念和分类才能成为知识对象，这说明主体具有认识上的作用。对象自身何时存在、依赖什么条件存在，则需要另外的证据。</p></div></details>
+<details id="lecture-4-question-3"><summary>3. 如何解读唯心主义哲学形成的根源？</summary><div class="answer"><p><strong>参考解答</strong>　课件从三个层面解释其形成。<strong>认识根源</strong>是把认识中的真实环节片面放大，如将感觉作为获得知识的中介，扩展为感觉决定事物的存在。<strong>社会历史根源</strong>是发展条件和研究手段有限时，制度、物质利益等深层联系较难看清，观念、宗教或政治意志则较显眼。<strong>阶级根源</strong>是掌握权力的集团可能把自身意志和利益表达为独立、普遍的原则，淡化其所依托的现实关系。说明这些根源，还要看到唯心主义确实提出了主体能动性等问题。</p></div></details>
+<details id="lecture-4-question-4"><summary>4. 如何理解马克思恩格斯的全面生产理论？</summary><div class="answer"><p><strong>参考解答</strong>　全面生产强调人的活动同时生产物、需要、人、观念以及社会关系。物质生活资料的生产维持生命，新工具与新能力引出新的需要，代际延续维持人的再生产，精神生产创造知识与观念，生产活动同时维持或改变分工和组织方式。五个方面彼此渗透。比如一次工业技术更新，既改变产品产量，也可能改变技能需要、教育内容、家庭安排和企业内的权责关系。由此可以把“现实生活的生产和再生产”理解为一个有结构的社会过程。</p></div></details>
+<details id="lecture-4-question-5"><summary>5. “经济决定论”的理论局限体现在哪些方面？</summary><div class="answer"><p><strong>参考解答</strong>　经济决定论把物质生产的归根到底的制约作用，推成经济因素对一切事件的唯一、直接决定。这样会漏掉至少三个环节：政治、法律和文化对经济活动的反作用，制度与观念自身的延续性，以及群众和组织在既定条件下作出选择的作用。比如相似的产业变化可以经由不同的劳动法律、谈判机制和教育制度带来不同的分配结果。经济分析需要提供基础条件，完整的历史解释还要把这些中介作用说明白。〔课件第38–42页，恩格斯致约瑟夫·布洛赫〕</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-5" aria-labelledby="lecture-5-title">
+  <span class="lecture-number">第5讲</span>
+  <h2 id="lecture-5-title">历史发展的哲学反思（上）</h2>
+  <blockquote><p>我们总从现在提出历史问题。要解释过去，还需要重建当时的条件，并说明事件之间的实际联系。</p></blockquote>
+  <nav class="jump" aria-label="第5讲小节"><a href="#lecture-5-part-1">历史对人的意义</a><a href="#lecture-5-part-2">从历史事件、意义到规律</a><a href="#lecture-5-part-3">古今、传统和现代转型</a><a href="#lecture-5-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-5-part-1">历史对人的意义</h3>
+<p>历史意识来自人对自身有限时间的体会，也回应“我们是谁”的寻根问题。个人和群体需要借历史形成价值认同，理解现有制度为何如此，并判断哪些改变在当前条件下可行。历史研究因此同时涉及发生了什么、它对人有何意义，以及事件之间有什么较稳定的联系。〔课件第4–12页〕</p>
+<h3 id="lecture-5-part-2">从历史事件、意义到规律</h3>
+<p>课件依次讨论三种提问。<strong>事实层面</strong>重建过程、参与者和因果线索，回答“发生了什么”。<strong>意义层面</strong>关注当代问题如何激活对过去的理解，代表例子是克罗齐和伽达默尔。<strong>本质层面</strong>追问变化的内在联系、动力与方向，黑格尔将其解释为理性的历史进程。</p>
+<p>马克思把社会经济形态的发展说成一种<strong>自然历史过程</strong>，强调社会发展受到客观条件及内部联系的制约。这里取其“似自然性”，即结果可以超出行动者的意愿。社会活动本身由有目的的人进行，人的实践又能改变后来行动的条件。因此要把<strong>合目的性</strong>和<strong>合规律性</strong>放在一起理解。生产关系的变革需要相应的物质条件成熟，同时有赖于主体认识条件、组织行动。〔课件第8–17页，马克思《〈政治经济学批判〉序言》，《马克思恩格斯文集》第2卷第591–592页，参考资料 PDF 第4–5页〕</p>
+<h3 id="lecture-5-part-3">古今、传统和现代转型</h3>
+<ul><li><strong>古今之间有距离。</strong> 课件用修复古建筑和黑格尔“摘下来的果实”的比喻说明，过去的事物可以保存或重建，当时赋予它意义的整套生活关系却有待重构。伽达默尔的视域融合强调，理解是在过去遗留的文本与当下的问题之间发生的。</li><li><strong>传统在流传中变化。</strong> 传统能形成群体认同，也可能因权威和惯例而滞后。利科的区分可以用来理解这种变化：原初言行发生在特定的人和处境中，经过书写与传播，它会被新的读者放到新的参照系中理解。传统的延续包含重新解释。</li><li><strong>历史既有连续也有断裂。</strong> 后一代继承前人留下的材料、制度和语言，也会由于条件变化而赋予它们新功能。课件以“历时性问题的共时性承受”概括当代转型：城镇化、产业升级、市场化、法治及社会多样化等具有不同时间节奏的过程，在同一时段相遇，旧结构和新变化共同影响现实。〔课件第18–27页〕</li></ul>
+  <section class="questions" aria-labelledby="lecture-5-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-5-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-5-answers" hidden>展开本讲答案</button>
+    </div>
+    <p class="source">第5–6讲合卷，保留原题第1–3题的编号。</p>
+    <div id="lecture-5-answers"><details id="lecture-5-question-1"><summary>1. 历史哲学为何构成近代西方哲学的“主要目的”？</summary><div class="answer"><p><strong>参考解答</strong>　近代思想要说明政治、法律、社会习惯何以发生变化，以及人能否用理性理解并引导这些变化。随着宗教权威受到批判，旧秩序和新制度的冲突加深，进步、自由与制度正当性成为无法绕开的历史问题。历史哲学把这些问题合在一起，追问人类历史是否存在内在联系、动力和方向，以及人在其中有什么作用。</p>
+<p>课件用维柯《新科学》、伏尔泰提出“历史哲学”一词、黑格尔建立系统的历史哲学串起这条脉络。到黑格尔那里，理性和自由如何在具体制度与历史中实现，已经成为理解哲学体系的一条主线。题目中的“主要目的”可理解为近代哲学的一项重要诉求，具体回答时可从近代社会变革与理论追问之间的关系展开。〔课件第8–17页，联系第6讲第8–12页〕</p></div></details>
+<details id="lecture-5-question-2"><summary>2. “一切真历史都是当代史”观点的理论局限是什么？</summary><div class="answer"><p><strong>参考解答</strong>　克罗齐的观点说明，当代人的问题决定哪些过去经验被重新研究，赋予材料怎样的意义。比如，当代城市治理的问题会引导我们去研究旧城市的供水、住房与公共卫生。局限在于，如果把当代问题进一步当成历史真伪与意义的唯一尺度，就容易以后来的概念替代历史参与者的处境，或只保留能印证当下关切的材料。历史研究需要把今天的问题意识同史料的约束、当时的制度和物质条件结合起来，也要使对事件意义的解释经得起对事件过程和因果关系的检验。</p></div></details>
+<details id="lecture-5-question-3"><summary>3. 如何理解传统和现在之间的关系？</summary><div class="answer"><p><strong>参考解答</strong>　传统由过去传来，为现在提供语言、习惯和共同认同。传承一旦跨出原初言行的处境，接收者就会在新的问题中重新理解它。由此有两项工作：先说明传统一开始回应什么问题、依赖哪些条件，再判断其中哪些内容能在当下获得新的实现方式。例如，传统乡里的互助观念可以在今天发展为社区协作，实施时需要明确自愿参与、权利边界和公开规则。传统在这种解释、选择与实践中发生延续和改变。</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-6" aria-labelledby="lecture-6-title">
+  <span class="lecture-number">第6讲</span>
+  <h2 id="lecture-6-title">历史发展的哲学反思（下）</h2>
+  <blockquote><p>复习重点。沿着“社会存在与社会意识”“生产力与生产关系”“经济基础与上层建筑”三组关系，理解社会发展的条件、动力和主体。</p></blockquote>
+  <nav class="jump" aria-label="第6讲小节"><a href="#lecture-6-part-1">历史观的基本问题</a><a href="#lecture-6-part-2">唯物史观的方法论转换</a><a href="#lecture-6-part-3">社会基本矛盾怎样推动发展</a><a href="#lecture-6-part-4">从基本矛盾理解改革</a><a href="#lecture-6-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-6-part-1">历史观的基本问题</h3>
+<p><strong>社会存在</strong>指社会生活的物质方面，包括物质生活资料的生产及其方式，也包括地理环境、人口等。<strong>社会意识</strong>指社会生活的精神方面，包括思想理论、心理、风俗和习惯。社会存在决定社会意识，表现为意识的内容和变化需要到具体生活条件中寻求解释。社会意识具有相对独立性，可以继承以往思想、滞后或超前于特定社会实践，并通过人的行动反作用于社会存在。〔课件第5–7页〕</p>
+<p>课件比较了三种历史观。黑格尔以世界精神的自我展开解释历史，卡莱尔以英雄的思想意志解释历史，十八世纪法国唯物主义看到环境塑造人，却又把环境归结为人的意见。唯物史观进一步追问：行动者的处境、利益及其意见是怎样在生产和社会关系中形成的？〔课件第8–15页〕</p>
+<h3 id="lecture-6-part-2">唯物史观的方法论转换</h3>
+<ol><li><strong>研究对象由抽象意识转向现实生活和实践。</strong> 人在劳动中维持生活，也在交往中形成社会关系。已有的关系又影响他们下一步能够怎样行动。</li><li><strong>解释动因由思想动机深入到物质利益和生产方式。</strong> 比较不同人的主张时，要追问他们在社会生产中所处的位置。课件的“两个划分”从社会生活划出经济领域，再从社会关系划出生产关系；“两个归结”把社会关系的解释追溯至生产关系，再考察生产关系所依托的生产力水平。</li><li><strong>历史主体由英雄转向人民群众。</strong> 群众创造物质财富、精神财富，也是社会变革的决定力量。杰出人物可以认识形势、作出选择并组织行动，其历史作用通过具体条件和群众实践实现。</li><li><strong>客观规律通过有目的的实践起作用。</strong> 恩格斯以“合力”说明，各人的意志都有具体来源，并在相互冲突和配合中形成历史结果。认识规律可以提高行动的自觉性，人们能够改变规律实现的具体形式。〔课件第16–29页〕</li></ol>
+<h3 id="lecture-6-part-3">社会基本矛盾怎样推动发展</h3>
+<ul><li><strong>生产力</strong>是社会改造自然、获取生活资料的物质力量，涉及劳动者、劳动资料和劳动对象。<strong>生产关系</strong>是生产过程中形成的物质社会关系，包括生产资料所有制、人们在生产中的地位和相互关系、产品分配方式。两者统一为一定的<strong>生产方式</strong>。生产力发展会对生产关系提出变化要求，生产关系也能促进或阻碍生产力。</li><li><strong>经济基础</strong>是一定发展阶段上占统治地位的生产关系各方面的总和。<strong>上层建筑</strong>包括相应的政治法律制度、组织设施和社会意识形态。经济基础制约上层建筑的形成和变化，上层建筑通过制度和观念巩固或调整经济基础。两者在一定生产力水平上形成具体的<strong>社会形态</strong>。</li><li>两对矛盾贯穿社会发展，构成社会发展的根本动力。生产力是其中最基本的动力因素。当既有关系由生产力的发展形式变成桎梏时，矛盾就提出变革要求。政治、法律和思想形式影响人怎样认识冲突、怎样解决冲突。〔课件第30–35页，马克思《〈政治经济学批判〉序言》，《马克思恩格斯文集》第2卷第591–592页〕</li></ul>
+<h3 id="lecture-6-part-4">从基本矛盾理解改革</h3>
+<p>课件把社会主义改革理解为制度的自我完善，即有意识地调整与生产力发展不相适应的生产关系，以及与经济基础不相适应的上层建筑。两对<strong>社会基本矛盾</strong>用于分析长期的结构动力，<strong>社会主要矛盾</strong>则概括特定阶段全局性的突出问题。课件引用“人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾”，并联系高质量发展、民生、社会公平与生态建设。〔课件第34–40页〕</p>
+  <section class="questions" aria-labelledby="lecture-6-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-6-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-6-answers" hidden>展开本讲答案</button>
+    </div>
+    <p class="source">第5–6讲合卷，保留原题第4–6题的编号。</p>
+    <div id="lecture-6-answers"><details id="lecture-6-question-4"><summary>4. 黑格尔精神史观的基本思路及其理论局限。</summary><div class="answer"><p><strong>参考解答</strong>　黑格尔把世界历史解释为精神逐渐认识并实现自由的过程。个人追求自己的利益、荣誉和权力，却可能形成超出个人目的的制度与历史结果，这就是“理性的狡计”所要说明的现象。其贡献是把历史理解为有发展、有内在联系的过程，看到行动的主观目的与客观结果可能不同，也注意到冲突、欲望和旧秩序的破坏会推动变化。</p>
+<p>其局限在于把现实的人、社会关系和事件最终当作精神实现自身的环节，以思辨逻辑承担了本应由经验和历史研究说明的工作。按课件的唯物史观思路，应从现实行动者出发，说明生产条件、利益冲突和组织行动怎样造成超出个人意图的结果。黑格尔将历史划为东方、希腊、罗马和日耳曼世界的序列，也反映了其历史视野的局限。〔课件第8–12页，联系第5讲第13页〕</p></div></details>
+<details id="lecture-6-question-5"><summary>5. 如何理解历史唯物主义的理论实质及其当代发展？</summary><div class="answer"><p><strong>参考解答</strong>　历史唯物主义从现实的人及其生产和再生产出发理解社会。理论实质可以分三层说明：第一，物质生活条件和社会关系制约人们的活动和意识；第二，社会关系通过人的有目的活动被延续或改变，客观规律在这些实践中实现；第三，人民群众是历史主体，认识和运用社会规律的目标同改善人的生活条件、扩大人的发展可能相联系。</p>
+<p>当代发展体现在用这个方法解释新问题，并据此检验和调整制度。例如，分析平台劳动，可以先看数据、算法和组织能力改变了什么生产条件，再考察平台与劳动者之间的控制、责任和分配关系，并研究法律、保障制度如何影响双方的行为。课件讨论的改革与五位一体总体布局，也体现了将经济、政治、文化、社会和生态条件放在同一历史过程中考察的思路。</p></div></details>
+<details id="lecture-6-question-6"><summary>6. 马克思主义社会基本矛盾理论及其当代意义。</summary><div class="answer"><p><strong>参考解答</strong>　第一对基本矛盾发生在生产力与生产关系之间。生产力变化提出调整生产关系的要求，既有生产关系可能促进，也可能限制新的生产能力。第二对发生在经济基础与上层建筑之间。经济基础制约政治法律制度与意识形态，上层建筑又通过法律、组织和观念的作用影响经济基础。两对矛盾相互联系，社会在适应、冲突和变革中发展。</p>
+<p>当代意义在于据此诊断改革的对象。以数字化生产为例，若协作方式已经变化，就要考察用工组织、收益分配是否适配，这是生产关系问题。劳动保障、数据治理等规则如何调整，则涉及上层建筑。改革的效果需要结合生产效率、劳动者权益和社会需求考察。课件把社会主义改革理解为通过自我完善解决基本矛盾，并用新发展理念和五位一体总体布局讨论发展的整体性。</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-7" aria-labelledby="lecture-7-title">
+  <span class="lecture-number">第7讲</span>
+  <h2 id="lecture-7-title">马克思的商品价值理论</h2>
+  <blockquote><p>从商品的有用性进入交换，可以看到物与物的比例如何表现人与人的生产关系。资本增殖则把这种关系推进到劳动力的购买和使用。</p></blockquote>
+  <nav class="jump" aria-label="第7讲小节"><a href="#lecture-7-part-1">哲学意义上的价值与商品价值</a><a href="#lecture-7-part-2">从货币到资本</a><a href="#lecture-7-part-3">人文价值与技术的使用</a><a href="#lecture-7-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-7-part-1">哲学意义上的价值与商品价值</h3>
+<p><strong>哲学意义上的价值</strong>讨论事物对人的需要和实践有什么意义。它兼有客观性和主体性：对象的属性和主体的需要都是真实条件，不同主体或不同时代的需要也会变化。同一对象还具有多方面的价值，例如一片湿地具有生态、研究、教育和生活环境方面的意义。实践中的真理尺度关注客观规律，价值尺度关注行动所追求的目的。〔课件第4–9页〕</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">概念</th><th scope="col">怎样理解</th><th scope="col">例子</th></tr></thead><tbody><tr><td>使用价值</td><td>物能够满足某种需要的有用性</td><td>布可以制衣</td></tr><tr><td>交换价值</td><td>一种使用价值同另一种交换时表现出的量的比例，是商品价值的表现形式</td><td>一定量的布可以交换一定量的粮食</td></tr><tr><td>商品价值</td><td>凝结在商品中的无差别的抽象人类劳动，在商品生产和交换中表现为物的社会属性</td><td>布和粮食的生产劳动性质不同，作为商品却可以在交换中得到社会比较</td></tr></tbody></table></div>
+<p>具体劳动生产不同的使用价值。同一劳动作为无差别的人类劳动形成商品价值，价值量以<strong>社会必要劳动时间</strong>衡量。个别生产者耗时较长，不能仅凭这点使自己的产品具有更大的价值。价格是价值的货币表现，可受供求等因素影响。理解商品价值时，要从可见的交换比例追问社会分工中的劳动如何获得社会承认。〔课件第10–14页，价值量与价格为概念补充〕</p>
+<h3 id="lecture-7-part-2">从货币到资本</h3>
+<p>货币作为一般等价物，把各不相同的商品价值表现为一般的社会购买力。以购买使用价值为目的的流通可写作“商品—货币—商品”，资本的一般公式则是“货币—商品—更多的货币”。后一过程以价值增殖为目的。货币购买劳动力和生产资料，投入生产，再出售产品以实现增殖。这个过程以资本所有者掌握生产资料、劳动者出卖劳动力的关系为条件。〔课件第12–16页，流通公式为概念补充〕</p>
+<p>在生产中，生产资料作为<strong>不变资本</strong>把它们消耗的原有价值转移到新产品中。用来购买劳动力的<strong>可变资本</strong>通过劳动力的使用得到补偿，活劳动还能够创造超过劳动力价值的部分，即<strong>剩余价值</strong>。例如，若一个工作日为 8 小时，其中 4 小时创造新价值以补偿劳动力价值，另外 4 小时就是剩余劳动时间。这个例子说明为什么即便按劳动力价值支付工资，也可以产生剩余价值。</p>
+<h3 id="lecture-7-part-3">人文价值与技术的使用</h3>
+<p>课件用“科学技术决定论”说明，把技术当成能够解释一切社会变化的力量，会漏掉使用技术的主体、制度和价值目的。技术扩大解决问题的能力，具体效果还取决于谁控制它、用它做什么、代价与收益如何分配。课件将尊重人格、维护权利与公平正义作为评价技术和经济发展的维度。〔课件第17–20页〕</p>
+  <section class="questions" aria-labelledby="lecture-7-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-7-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-7-answers" hidden>展开本讲答案</button>
+    </div>
+    
+    <div id="lecture-7-answers"><details id="lecture-7-question-1"><summary>1. 如何理解“价值概念泄露了资本的秘密”？（《全集》46卷下，中文第1版，第299页。）</summary><div class="answer"><p><strong>参考解答</strong>　商品表面上按比例彼此交换，马克思的价值概念追问这个比例如何可能。不同的具体劳动通过商品交换取得社会可比较性，商品的价值因而表现了人与人之间的社会生产关系。价值取得货币形式后，可以成为资本增殖过程的起点。资本所有者购买并使用劳动力，活劳动所创造的新价值有可能超过劳动力自身的价值。资本运动中由货币表现出来的增加额，由此可以追溯到资本主义生产关系及其剩余劳动。题中的“秘密”既包括价值看似物的属性却体现社会关系，也包括资本看似自行增殖却依靠活劳动。</p></div></details>
+<details id="lecture-7-question-2"><summary>2. 请解读：“个人只有作为交换价值的生产者才能存在，而这种情况就已经包含着对个人的自然存在的完全否定，因而个人完全是由社会决定的。”(《全集》第46卷上，中文1版，第200页。)</summary><div class="answer"><p><strong>参考解答</strong>　引文讨论的是以交换价值为生产基础的社会。在发达的商品生产中，个人为他人生产，并通过出售产品或劳动力取得货币，再由交换获得自己的生活资料。私人劳动能否成为社会劳动的一部分，要看它能否在这种社会过程中得到承认。由此，人的生计与社会地位依赖整个分工、市场和生产关系。</p>
+<p>“对个人的自然存在的完全否定”强调的是个人的直接生活需要、技能和产品，要经过社会形式才能获得维持生计所需的效力。例如，独立手艺人即便做出了耐用的物品，仍需找到购买者才能以所得维持生产和生活。这里的“由社会决定”指社会关系对个人生产者资格和生活机会的制约。</p></div></details>
+<details id="lecture-7-question-3"><summary>3. 请解读：“资本只有一种生活本能，这就是增殖自身，创造剩余价值，用自己的不变部分即生产资料吮吸尽可能多的剩余劳动。资本是死劳动，它像吸血鬼一样，只有吮吸活劳动才有生命，吮吸的活劳动越多，它的生命就越旺盛。”（《马克思恩格斯文集》第5卷，第269页。）</summary><div class="answer"><p><strong>参考解答</strong>　“死劳动”是凝结在生产资料中的过去劳动，其已有价值随生产中的耗费转移到新商品中。“活劳动”是正在进行的劳动，能够创造新价值。一部分工作时间补偿劳动力价值，超过这一部分的劳动是剩余劳动，所创造的价值就是剩余价值。引文的比喻说明，生产资料处于资本关系中时，其使用服从价值增殖。资本可通过延长工作日增加剩余劳动，也可通过提高相关部门的生产率、缩短必要劳动时间来增加剩余劳动所占的比重。增殖压力会体现为对劳动时间、劳动条件和劳动组织的要求。</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="lecture-8" aria-labelledby="lecture-8-title">
+  <span class="lecture-number">第8讲</span>
+  <h2 id="lecture-8-title">马克思的自由观</h2>
+  <blockquote><p>人有选择权之后，还需要哪些物质条件和社会关系，才能真正使用这些权利、发展自己的能力？这一讲从这里把自由问题接到唯物史观和剩余价值理论上。</p></blockquote>
+  <nav class="jump" aria-label="第8讲小节"><a href="#lecture-8-part-1">自由为什么重要</a><a href="#lecture-8-part-2">传统自由观的路径与局限</a><a href="#lecture-8-part-3">马克思自由观的三重转换</a><a href="#lecture-8-questions">思考题与参考解答</a></nav>
+  <h3 id="lecture-8-part-1">自由为什么重要</h3>
+<p>课件把自由同希望、幸福和道德责任联系起来。一个人能够在多种可能中作出选择，才谈得上为自己的行动负责。但自由的行使总处在同他人的关系中。1789 年法国《人权宣言》强调行使个人权利应照顾他人的同等权利。孟德斯鸠从法律保障谈自由，康德从意志自律谈自由，课件也从认识和运用客观规律的角度谈自由。几种说法分别回答了权利边界、道德选择与行动条件的问题。〔课件第4–9页〕</p>
+<h3 id="lecture-8-part-2">传统自由观的路径与局限</h3>
+<ul><li><strong>宗教救赎。</strong> 基督教从自由意志、罪与救赎讨论解放。课件也以佛教通过修行摆脱烦恼为例。这些路径回应人的苦难，课件进而追问能否改变产生苦难的社会关系。</li><li><strong>理性与自律。</strong> 康德把遵从理性为自己制定的道德法则理解为自由。这个思路说明人在道德上如何自主，进一步的问题是人是否拥有践行这一判断的现实条件。</li><li><strong>意志哲学。</strong> 叔本华把求生意志视作苦难的一种根源，沿着节制乃至否定意志的思路寻求解脱。这能够解释欲求怎样支配人，工业生产中的控制与依赖则需要考察实际的生产关系。</li><li><strong>感性人本学。</strong> 费尔巴哈把注意力转向感性的人。马克思的批评是，面对积劳成疾的工人，诉诸抽象的类平等只能表达价值判断，还要查明劳动、生活和社会结构如何造成这种处境。</li><li><strong>伦理修养。</strong> 课件也列举中国传统中由修身延伸至社会责任的思路，它强调自由和自我约束的联系，同样可以追问培养和践行这种能力的社会条件。〔课件第10–15页〕</li></ul>
+<h3 id="lecture-8-part-3">马克思自由观的三重转换</h3>
+<ol><li><strong>从现实社会实践出发。</strong> 研究具体的人能够做什么，要看他掌握的资源、所处的制度和他与他人的关系。改变这些条件能够扩大人实际可行的选择。</li><li><strong>从历史生成解释不自由。</strong> 课件以对“人体”的解剖作比喻，强调从结构已经充分展开的现代资本主义社会入手，追溯雇佣劳动关系是怎样形成的。资本所有者与靠出售劳动力为生的人，是在特定历史条件中形成的社会位置。</li><li><strong>用政治经济学揭示关系，再回到实践。</strong> 第7讲从商品、货币走到资本。劳动力的使用能创造超过其自身价值的新价值，差额在资本关系中表现为剩余价值。契约赋予劳动者选择雇主的形式自由，而生产资料的占有关系又影响劳动者如何谋生、怎样安排劳动和支配时间。由此可以具体说明，实现更充分的自由需要改变怎样的社会关系。〔课件第16–28页〕</li></ol>
+<section class="questions" aria-labelledby="lecture-8-questions">
+    <div class="questions-bar">
+      <h3 id="lecture-8-questions">思考题与参考解答</h3>
+      <button type="button" class="toggle" aria-controls="lecture-8-answers" hidden>展开本讲答案</button>
+    </div>
+    <div id="lecture-8-answers"><details id="lecture-8-question-1"><summary>1. 如何理解“共产主义”？为什么只有在共产主义阶段才能真正实现人的自由全面发展？</summary><div class="answer"><p><strong>参考解答</strong>　可以把共产主义理解为以改变现存社会关系为内容的现实运动，也可以从它指向的自由人的联合体来理解。在这一联合体中，生产以共同的需要和个人的发展为目的，联合起来的生产者能够共同调节社会生产。</p>
+<p>课件所说的“真正实现”指自由全面发展成为所有人的普遍条件。为此需要有足够高的生产力，缩短维持物质生活所需的劳动时间，为学习、交往和创造提供余地。也需要改变资本与雇佣劳动之间的支配关系，通过共同调节生产，克服把人长期固定在单一活动上的分工。这样，社会生产积累的时间、知识与能力才有可能成为每个人都可利用的发展条件。把这两方面合起来，就能说明生产力的发展为什么是必要条件，以及社会关系为什么同样重要。〔课件第16、20–28页，联系第1讲〕</p></div></details><details id="lecture-8-question-2"><summary>2. 请梳理西方思想史上关于自由问题探索的代表性思路，在比较视域中解读马克思自由观所实现的革命性变革。</summary><div class="answer"><p><strong>参考解答</strong>　先用几种代表性观点比较自由的根据。基督教从自由意志与救赎解释自由，近代权利思想着重法律保障，康德强调理性自律，叔本华从意志及其克服理解解脱，费尔巴哈把问题拉回感性的人。它们分别抓住了信仰、权利、道德选择、欲求与感性需要，但还需要说明：为什么处于不同社会位置的人即使具有相同的形式权利，也会拥有不同的实际选择？</p>
+<p>再按三步说明马克思的转换。第一，从现实的人和感性的社会实践出发，考察自由赖以实现的条件。第二，从具体历史追溯现代社会关系如何生成，用资本主义发达形态揭示不自由的具体结构。第三，通过商品、资本和剩余价值的分析，说明何以劳动者在法律上能够自由签约，却仍然可能因为缺少生产资料而依赖雇佣劳动。自由的实现因此要落实到现实关系的改变，并以每个人能够发展多方面能力作为尺度。〔课件第6–8、10–14、17–28页〕</p></div></details></div>
+  </section>
+</section>
+
+<section class="chapter" id="exam-review" aria-labelledby="exam-review-title">
+  <h2 id="exam-review-title">期末复习｜以唯物史观为主线</h2>
+  <blockquote><p>假如题目给了一个社会现象，就按三步展开：说明旧理论在哪一步解释不下去，讲清唯物史观怎样解释，再用这个解释分析材料里的矛盾和制度选择。</p></blockquote>
+  <nav class="jump" aria-label="期末复习小节"><a href="#exam-review-part-1">老师提示的范围</a><a href="#exam-review-part-2">第一步｜从旧历史观看到解释缺口</a><a href="#exam-review-part-3">第二步｜用1859年《序言》说明方法转换</a><a href="#exam-review-part-4">第三步｜联系中国的主要矛盾与改革</a><a href="#exam-review-part-5">练习｜人工智能进入制造业</a><a href="#exam-review-part-6">复习时逐段落实到材料</a></nav>
+  <h3 id="exam-review-part-1">老师提示的范围</h3>
+<p>课堂口头提示以<strong>唯物史观</strong>为主要考试范围，要求熟悉马克思主义的主旨、以前历史观的表现形态及其局限、唯物史观实现的方法转换、马克思 1859 年《〈政治经济学批判〉序言》的经典表述，以及社会基本矛盾理论在当代中国的运用。截图进一步提示，论述时要给出理论的来路，重点解释原理，并把原理用到现实问题。人工智能、生产方式和社会关系的变化可以用来练习这种分析。</p>
+<h3 id="exam-review-part-2">第一步｜从旧历史观看到解释缺口</h3>
+<p>从第1讲的<strong>每个人的自由发展</strong>出发，追问人的发展受哪些现实条件制约。第3、4讲讲思想批判如何通向社会实践，第5、6讲把这个转向用于解释历史，第7、8讲用资本与雇佣劳动进一步说明社会关系如何影响人的发展。</p>
+<ul><li><strong>黑格尔的客观唯心史观</strong>把历史理解为世界精神逐步认识自由的过程。它揭示了历史的内在联系，也注意到个人意图与实际结果可以不同。局限在于最终把现实的人、利益冲突和制度变迁解释为精神展开的环节。</li><li><strong>卡莱尔的英雄史观</strong>突出杰出人物的思想和行动。由此还要追问，一个人的主张为什么能在特定时代动员群众并改变制度，以及当时有哪些物质和社会条件使这种行动可行。</li><li><strong>十八世纪法国唯物主义</strong>重视环境对人的塑造，但在历史解释上容易陷入“环境造就意见、意见又支配环境”的循环。唯物史观进一步考察人如何在现实生产与交往中形成并改变环境。</li></ul>
+<p>面对材料题，挑一种最能解释问题来路的观点，写清它看到了什么、漏掉了哪一环。比如分析技术变迁，争点可以设在同一种技术条件下，为什么不同组织安排会给劳动者带来不同结果。〔第4–6讲〕</p>
+<h3 id="exam-review-part-3">第二步｜用1859年《序言》说明方法转换</h3>
+<p>唯物史观以<strong>现实的人及其社会实践</strong>为出发点，从物质生产和社会关系解释观念和制度的形成。研究历史动因时，由思想动机追到动机背后的物质利益和生产方式。研究历史主体时，考察人民群众怎样创造物质与精神财富、推动社会变革，以及个人作用在怎样的条件下实现。历史规律通过人的有目的活动起作用，多方行动交织出的结果往往超出各人的预期。〔第5、6讲〕</p>
+<p>马克思在《序言》中把这套方法写成了一条可以逐环解释的关系链。〔《马克思恩格斯文集》第2卷第591–592页，课程原文 PDF 第4–5页〕</p>
+<ol><li><strong>生产力与生产关系。</strong> 人们在社会生产中结成与一定生产力发展阶段相适应的生产关系。所有制、生产中的地位与相互关系、分配方式，会影响技术和劳动能力怎样发挥。生产力发展后，原先促进它的关系也可能成为桎梏。</li><li><strong>经济基础与上层建筑。</strong> 一定发展阶段的生产关系总和构成经济基础，政治法律制度及相应的社会意识形式建立在这个基础上。制度与观念通过实践反作用于经济基础，影响矛盾以何种方式展开和解决。</li><li><strong>社会存在与社会意识。</strong> 从社会生活的物质条件解释观念的形成和变化，再分析人们如何通过法律、政治等形式意识到冲突并采取行动。经济条件提供解释的起点，具体结果还取决于制度、观念和人的实践。</li></ol>
+<p>这里，<strong>社会基本矛盾</strong>专指前两对关系中的矛盾。答题时先用这两对关系定位问题，再用第三点解释人如何认识并处理它。</p>
+<h3 id="exam-review-part-4">第三步｜联系中国的主要矛盾与改革</h3>
+<p><strong>社会主要矛盾</strong>回答一个历史阶段的发展主要面对什么问题。二十大报告的表述是“人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾”。写材料题时，要说清材料对应哪一类需要，以及发展的差距具体表现在哪里。例如，<strong>不平衡</strong>可以表现为不同地区、行业或群体获得发展机会的差异，<strong>不充分</strong>可以表现为供给质量或服务能力仍不足。两对基本矛盾则用来追问造成这些表现的生产和制度条件。<a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/jjyzt_2022/2022_zt17/yw/202210/t20221026_672311.html">党的二十大报告</a></p>
+<p><strong>进一步全面深化改革</strong>可以沿三个问题展开。第一，<strong>改什么</strong>。识别哪些体制机制制约生产力，哪些治理规则跟不上经济社会条件的变化，再具体说明要调整的组织、分配或规则。第二，<strong>怎样改</strong>。课上把社会主义改革理解为制度的自我完善。人可以认识矛盾，依靠群众实践有意识地协调不同领域的调整，再根据效果修正做法。第三，<strong>用什么衡量效果</strong>。除了发展效率，也要看能否增进人民福祉、改善发展的不平衡不充分。三中全会公报把两对基本关系同国家治理和社会发展的适应性放在一起，并强调改革的系统集成和实际效果。由此可以回答“深化了什么”：中国的改革实践具体说明了社会主义条件下怎样认识、调节基本矛盾，以及不同制度领域怎样共同作用。<a href="https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202407/t20240718_1141728.html">二十届三中全会公报</a></p>
+<h3 id="exam-review-part-5">练习｜人工智能进入制造业</h3>
+<p><strong>练习题</strong>　用唯物史观说明，制造企业采用 AI 质检以后，为什么提高生产效率与改善劳动者发展条件需要同时分析？</p>
+<ol><li><strong>交代理论来路。</strong> 英雄史观可以提醒我们注意技术带头人与管理者的决策，还要说明这些决策为什么能落地。单凭技术变化也解释不了为什么同样采用 AI 质检的企业，可能形成不同的岗位安排和培训机会。</li><li><strong>给出解释机制。</strong> AI 质检改变了劳动资料和技能要求，属于生产力的变化。如果企业需要跨岗协作和新技能，就会对岗位分工、劳动组织和收益分配提出要求，这涉及生产关系。职业培训、劳动保障等政策和制度也会影响企业与劳动者怎样适应变化，体现上层建筑的反作用。</li><li><strong>回到材料作判断。</strong> 假如材料显示岗位转换机会集中于少数地区或企业，就分析哪些群体获得培训与就业机会较少，这对应发展的不平衡。假如材料显示培训覆盖已有基础但内容跟不上新岗位，则分析供给不充分。讨论改革时，可以提出改善转岗培训和就业服务等具体方向，用岗位转换机会、收入和劳动条件检验效果。材料给出什么证据，就据此判断哪一环真正发生了变化。</li></ol>
+<h3 id="exam-review-part-6">复习时逐段落实到材料</h3>
+<p>先用教材核准概念，回看第1、4–6讲。接着读 1859 年《〈政治经济学批判〉序言》第591–592页，练习从原文讲出两对基本矛盾的各自机制，再对照恩格斯《路德维希·费尔巴哈和德国古典哲学的终结》第301–302页，理解有目的的人的活动与客观历史规律怎样统一。最后对照上面的二十大报告和二十届三中全会公报，挑一则课堂展示或课后材料，分别写出旧理论解释不了的环节、用得上的原理，以及能够从材料推出的判断。</p>
+</section>
+    </main>
+  </div>
+</div>
+<script>
+const chapters = Array.from(document.querySelectorAll(".chapter"));
+const lectureLinks = Array.from(document.querySelectorAll(".lectures a"));
+
+function showLecture() {
+  const target = document.getElementById(location.hash.slice(1));
+  const current = target?.closest(".chapter") ?? chapters[0];
+  for (const chapter of chapters) {
+    chapter.hidden = chapter !== current;
+  }
+  for (const link of lectureLinks) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  if (target) target.scrollIntoView();
+  else if (!location.hash) window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", showLecture);
+showLecture();
+
+for (const section of document.querySelectorAll(".questions")) {
+  const button = section.querySelector("button");
+  const questions = Array.from(section.querySelectorAll("details"));
+  function updateButton() {
+    button.textContent = questions.every(question => question.open) ? "收起本讲答案" : "展开本讲答案";
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const shouldOpen = !questions.every(question => question.open);
+    questions.forEach(question => { question.open = shouldOpen; });
+    updateButton();
+  });
+  questions.forEach(question => question.addEventListener("toggle", updateButton));
+}
+
+</script>
+</body>
+</html>

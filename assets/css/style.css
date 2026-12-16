@@ -323,6 +323,26 @@ nav .container {
 .section-block { padding: 48px 0; }
 .section-block + .section-block { border-top: 1px solid var(--border); }
 
+/* ===== 课程笔记 ===== */
+#notes { scroll-margin-top: 64px; }
+.course-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.course-list a + a { border-top: 1px solid var(--border); }
+.course-list a::after {
+  content: '›';
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.course-list a:hover, .course-list a:focus-visible { color: var(--accent); }
+
 /* ===== 研究方向卡片 ===== */
 .research-grid {
   display: grid;
@@ -648,6 +668,13 @@ footer a:hover { text-decoration: underline; }
 }
 
 /* ===== 响应式 ===== */
+@media (max-width: 720px) {
+  nav .container { height: auto; min-height: 56px; padding: 8px 14px; gap: 8px; }
+  .nav-brand, .nav-links a { white-space: nowrap; }
+  .nav-right { gap: 8px; }
+  .nav-links { flex-wrap: wrap; justify-content: flex-end; }
+  #notes { scroll-margin-top: 96px; padding-inline: 20px; }
+}
 @media (max-width: 640px) {
   .hero { padding: 56px 0 40px; }
   .hero h1 { font-size: 1.6rem; }
@@ -655,7 +682,7 @@ footer a:hover { text-decoration: underline; }
   .hero p { font-size: 0.85rem; }
   .info-grid { grid-template-columns: 1fr; gap: 24px; }
   .nav-links { gap: 2px; }
-  .nav-links a { font-size: 0.7rem; padding: 4px 8px; }
+  .nav-links a { font-size: 0.7rem; padding: 4px 5px; }
   .post-card { padding: 16px 18px; }
   .post-page { padding: 32px 0 48px; }
   .post-header h1 { font-size: 1.3rem; }
