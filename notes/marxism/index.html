@@ -4,26 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>马克思主义基本原理 · 课程笔记</title>
+<script>
+const themeKey = "marxism-notes-theme";
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+let themeChoice = "system";
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (saved === "dark" || saved === "light") themeChoice = saved;
+} catch {
+  // Some browsers restrict storage for local files.
+}
+
+function applyTheme() {
+  const dark = themeChoice === "dark" || (themeChoice === "system" && systemDark.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+applyTheme();
+systemDark.addEventListener("change", applyTheme);
+</script>
 <style>
 :root {
   color-scheme: light;
-  --paper: #f4f8f9; --white: #fff; --ink: #162d40; --muted: #456074;
+  --sidebar: #e9f0f3; --hover: #f6fafb; --focus: #13817b;
+  --paper: #f4f8f9; --surface: #fff; --ink: #162d40; --muted: #456074;
   --rule: #c9d9e0; --accent: #086560; --wash: #e3f1ee; --header: #102e43;
   font-family: "Source Sans 3", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #101b24; --surface: #1d3040; --ink: #e2ecf2; --muted: #abc1cf;
+    --rule: #405563; --accent: #81d5c6; --wash: #193638; --header: #102939;
+    --sidebar: #152532; --hover: #213a49; --focus: #8de0d1;
+  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .14em; }
-:focus-visible { outline: 3px solid #13817b; outline-offset: 4px; }
-.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; background: var(--white); padding: .7rem; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; background: var(--surface); padding: .7rem; }
 .skip:focus { top: .6rem; }
 .frame { max-width: 1470px; min-height: 100vh; margin: auto; display: grid; grid-template-columns: 304px minmax(0, 1fr); }
 .sidebar {
   position: sticky; top: 0; align-self: start; height: 100vh; overflow: auto;
-  background: #e9f0f3; border-right: 1px solid var(--rule); padding: 28px 23px;
+  background: var(--sidebar); border-right: 1px solid var(--rule); padding: 28px 23px;
 }
-.sidebar h2 { margin: 0 0 14px; font-size: 1rem; }
+.sidebar-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.sidebar h2 { margin: 0; font-size: 1rem; }
+#reading-theme {
+  font: inherit; font-size: .85rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 5px; padding: 7px 8px; cursor: pointer;
+}
+#reading-theme:hover { border-color: var(--accent); }
 .lectures { display: grid; gap: 4px; }
 .lectures a {
   display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: baseline;
@@ -31,11 +67,11 @@ a:hover { text-decoration-thickness: .14em; }
   text-decoration: none; color: var(--ink); font-size: .92rem;
 }
 .lectures .mark { color: var(--muted); font-size: .8rem; white-space: nowrap; }
-.lectures a:hover { background: #f6fafb; }
-.lectures a[aria-current] { background: var(--white); border-left-color: var(--accent); font-weight: 700; }
+.lectures a:hover { background: var(--hover); }
+.lectures a[aria-current] { background: var(--surface); border-left-color: var(--accent); font-weight: 700; }
 .lectures a[aria-current] .mark { color: var(--accent); }
 .masthead {
-  padding: 43px clamp(28px, 5.5vw, 90px) 36px; color: var(--white); background: var(--header);
+  padding: 43px clamp(28px, 5.5vw, 90px) 36px; color: #fff; background: var(--header);
   border-bottom: 5px solid #7bc1ba;
 }
 h1, .chapter h2 {
@@ -58,7 +94,7 @@ h1 { font-size: clamp(1.9rem, 4vw, 3.15rem); line-height: 1.22; margin: 0 0 14px
 .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; line-height: 1.55; }
 .jump a { display: inline-block; padding: 3px 0; }
 .table-wrap { overflow: auto; margin: 1rem 0; }
-table { border-collapse: collapse; width: 100%; background: var(--white); font-size: .95em; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: .95em; }
 th, td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
 th { background: var(--wash); }
 td:first-child { min-width: 5.25em; }
@@ -66,10 +102,10 @@ td:first-child { min-width: 5.25em; }
 .questions-bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 14px 0 12px; }
 .questions .questions-bar h3 { margin: 0; }
 button { font: inherit; }
-.toggle { border: 1px solid var(--rule); background: var(--white); color: var(--accent); padding: 4px 10px; font-size: .85rem; border-radius: 4px; cursor: pointer; }
+.toggle { border: 1px solid var(--rule); background: var(--surface); color: var(--accent); padding: 4px 10px; font-size: .85rem; border-radius: 4px; cursor: pointer; }
 .toggle:hover { background: var(--wash); }
 .question-source { padding: 0 12px; }
-details { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; margin: 10px 0; }
+details { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; margin: 10px 0; }
 summary { cursor: pointer; padding: 12px 15px; color: var(--ink); font-weight: 650; line-height: 1.7; }
 summary::marker { color: var(--accent); }
 summary:hover { background: var(--wash); }
@@ -105,7 +141,14 @@ details[open] summary { border-bottom: 1px solid var(--rule); }
 <a href="#notes" class="skip">跳过目录</a>
 <div class="frame">
   <aside class="sidebar" aria-labelledby="course-toc">
-    <h2 id="course-toc">课程目录</h2>
+    <div class="sidebar-heading">
+      <h2 id="course-toc">课程目录</h2>
+      <select id="reading-theme" aria-label="阅读主题">
+        <option value="system">跟随系统</option>
+        <option value="light">浅色模式</option>
+        <option value="dark">深色模式</option>
+      </select>
+    </div>
     <nav class="lectures" aria-label="课程目录">
       <a href="#lecture-1"><span class="mark">第1讲</span><span>马克思恩格斯与马克思主义的主题</span></a>
 <a href="#lecture-2"><span class="mark">第2讲</span><span>何谓哲学，哲学何为</span></a>
@@ -358,6 +401,18 @@ details[open] summary { border-bottom: 1px solid var(--rule); }
   </div>
 </div>
 <script>
+const themeSelect = document.getElementById("reading-theme");
+themeSelect.value = themeChoice;
+themeSelect.addEventListener("change", () => {
+  themeChoice = themeSelect.value;
+  applyTheme();
+  try {
+    localStorage.setItem(themeKey, themeChoice);
+  } catch {
+    // The selected theme still applies for this visit.
+  }
+});
+
 const chapters = Array.from(document.querySelectorAll(".chapter"));
 const lectureLinks = Array.from(document.querySelectorAll(".lectures a"));
 
