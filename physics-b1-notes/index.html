@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="大学物理 B(1)：第1–11章知识点与模型，在线阅读、编辑和查阅来源页码。">
+  <title>大学物理 B(1) · 课程笔记</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('physics-b1-theme-v1') === 'dark' ? 'dark' : 'light'; }
+    catch (_) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@17.0.5/lib/marked.umd.js"></script>
+  <script defer src="notes-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <aside class="sidebar" id="sidebar" aria-label="章节目录">
+    <a href="#map" class="brand"><span class="brand-icon">v<span>t</span></span><span>大学物理笔记<small>力学、狭义相对论与热学</small></span></a>
+    <div class="chapter-label"><span class="tiny-label">正在阅读</span><strong id="current-chapter">课程笔记</strong><span id="current-chapter-title">第1–11章</span></div>
+    <div class="sidebar-caption">章节目录 <button id="collapse-all" title="收起所有目录" aria-label="收起所有目录">收起</button></div>
+    <nav id="chapter-nav"></nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span>第1–11章<span id="section-count"></span></div>
+  </aside>
+  <div class="page-shell">
+    <header class="topbar">
+      <button class="icon-button mobile-only" id="menu-toggle" aria-label="打开章节目录" aria-expanded="false">☰</button>
+      <div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="sr-only" for="search">搜索课程笔记</label><input id="search" type="search" placeholder="搜索概念、模型或公式…" autocomplete="off"><kbd class="search-shortcut">Ctrl K</kbd></div>
+      <button class="quiet-button" id="source-open">查看资料</button>
+      <button class="quiet-button backup-button" id="backup-open"><span class="backup-wide">导出与备份</span><span class="backup-small">备份</span></button>
+      <button class="quiet-button theme-toggle" id="theme-toggle" aria-label="切换到深色模式" aria-pressed="false" title="切换到深色模式"><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.2A8.7 8.7 0 0 1 10.8 3.2 8.7 8.7 0 1 0 20.8 13.2Z"/></svg><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="theme-label">深色</span></button>
+    </header>
+    <div class="content-layout">
+      <main id="main" tabindex="-1">
+        <div id="search-results" class="search-results" hidden aria-live="polite"></div>
+        <div id="reading-view">
+          <div class="breadcrumb"><span>大学物理 B(1)</span><span>/</span><span id="breadcrumb-group"></span></div>
+          <div class="article-kicker"><span class="tiny-label" id="chapter-kicker">课程笔记</span><span class="badge" id="level-badge">课程主线</span></div>
+          <div class="heading-row"><h1 id="note-title"></h1><button class="edit-button" id="edit-open"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg>编辑笔记</button></div>
+          <div class="note-meta"><span id="note-meta"></span><span id="save-status"></span></div>
+          <section id="revision-notice" class="revision-notice" hidden aria-label="原稿更新提醒">
+            <p>本节原稿已更新。当前显示的是你此前保存的个人正文，可展开对照新版原稿；个人内容仍然保留。</p>
+            <details id="revision-original"><summary>查看新版原稿（只读对照）</summary><h2 id="revision-original-title"></h2><div id="revision-original-body" class="prose"></div></details>
+          </section>
+          <article class="prose" id="note-body"></article>
+          <section class="sources-box" aria-labelledby="sources-title"><h2 id="sources-title">对应资料</h2><p>查阅课件和教材页码。</p><div id="source-links"></div></section>
+          <div class="note-pagination"><a id="prev-note"><span>← 上一节</span><strong></strong></a><a id="next-note"><span>下一节 →</span><strong></strong></a></div>
+        </div>
+        <section id="editor-view" hidden aria-label="编辑当前笔记">
+          <div class="breadcrumb">编辑当前节</div><label class="editor-label" for="edit-title">标题</label><input id="edit-title" class="title-input" maxlength="160">
+          <div class="editor-toolbar" role="group" aria-label="编辑格式"><button data-format="heading">小标题</button><button data-format="bold">加粗</button><button data-format="list">列表</button><button data-format="quote">重点</button><button id="preview-toggle">预览</button><span>文字可修改，原课件图保留。</span></div>
+          <label class="sr-only" for="edit-text">笔记正文</label><textarea id="edit-text" spellcheck="false"></textarea><div id="edit-preview" class="prose" hidden></div>
+          <div class="editor-footer"><p>保存到当前浏览器。换设备或保留到文件夹，请导出备份。</p><div><button class="quiet-button" id="edit-cancel">取消</button><button class="primary-button" id="edit-save">保存修改</button></div></div>
+        </section>
+        <footer class="page-footer">大学物理 B(1) · 课程笔记<span>课件与教材 / 可编辑笔记</span></footer>
+      </main>
+      <aside class="outline" aria-label="本页目录"><div class="outline-sticky"><button id="outline-toggle" class="text-button" aria-expanded="true" aria-controls="page-toc">本页目录 ▾</button><nav id="page-toc"></nav><div class="reading-tip"><span class="tiny-label">使用提示</span><p>此网页版附教材与课件页码索引。</p></div><button class="text-button" id="print-note">打印本节</button></div></aside>
+    </div>
+  </div>
+  <button id="sidebar-scrim" class="scrim" aria-label="关闭章节目录" hidden></button>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-heading">
+    <div class="dialog-header"><div><span class="tiny-label">原始资料</span><h2 id="source-heading">资料来源</h2></div><button class="icon-button close-dialog" aria-label="关闭资料">×</button></div>
+    <div class="source-controls"><label for="source-part">资料</label><select id="source-part"></select><label for="source-page">页码</label><input id="source-page" type="number" min="1" value="1"><span id="source-total"></span><button id="source-prev" class="quiet-button" aria-label="课件上一页">←</button><button id="source-next" class="quiet-button" aria-label="课件下一页">→</button><button id="source-zoom" class="quiet-button">放大</button></div>
+    <div class="source-image-wrap"><img id="source-image" alt=""><p id="source-error" hidden>这张课件图未能打开。请保持 assets 文件夹与笔记网页一起保存。</p></div>
+    <p class="dialog-hint">按 PDF 内部页码翻页；教材另显示印刷页码 · 左右方向键翻页</p>
+  </dialog>
+  <dialog id="backup-dialog" class="backup-dialog" aria-labelledby="backup-heading"><div class="dialog-header"><div><span class="tiny-label">保存你的修改</span><h2 id="backup-heading">导出与备份</h2></div><button class="icon-button close-dialog" aria-label="关闭导出与备份">×</button></div><p class="backup-explanation">编辑保存在当前浏览器中。导出文件可长期保留，也可以带到另一台电脑。</p><button class="export-choice" id="export-md"><strong>导出全部笔记 <span>Markdown</span></strong><small>包含当前修改后的全部正文，可继续编辑；含原资料页码索引。</small></button><button class="export-choice" id="export-json"><strong>下载编辑备份 <span>JSON</span></strong><small>保存全部条目，可通过下方按钮恢复到本网页。</small></button><div class="import-area"><button id="import-open" class="quiet-button">导入备份</button><input id="import-file" type="file" accept="application/json,.json" hidden><p>只接收本笔记的备份格式。导入后同名条目会被替换。</p></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
