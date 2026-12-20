@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (()=>{let theme;try{theme=JSON.parse(localStorage.getItem('probability-notebook:theme'));}catch{}
+      document.documentElement.dataset.theme=['light','dark'].includes(theme)?theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
+  </script>
+  <title>概率论与数理统计 · 笔记本</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="notes-data.js"></script>
+  <script defer src="notes-data-0.js"></script>
+  <script defer src="notes-data-1.js"></script>
+  <script defer src="notes-data-2.js"></script>
+  <script defer src="notes-data-3.js"></script>
+  <script defer src="notes-data-4.js"></script>
+  <script defer src="notes-data-5.js"></script>
+  <script defer src="notes-data-6.js"></script>
+  <script defer src="notes-data-7.js"></script>
+  <script defer src="notes-data-8.js"></script>
+  <script defer src="notes-data-9.js"></script>
+  <script defer src="notes-data-10.js"></script>
+  <script defer src="notes-data-11.js"></script>
+  <script defer src="notes-data-12.js"></script>
+  <script defer src="notes-data-13.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <header class="toolbar">
+    <button id="menu" class="mobile-only" aria-label="打开章节目录" aria-expanded="false">目录</button>
+    <div id="breadcrumb">概率论与数理统计</div>
+    <div class="tools">
+      <button id="theme" aria-label="切换深色模式" aria-pressed="false">深色</button>
+      <button id="smaller" aria-label="减小字号">A−</button>
+      <button id="larger" aria-label="增大字号">A+</button>
+      <button id="bookmark" aria-pressed="false">收藏本节</button>
+      <button id="print">打印</button>
+    </div>
+  </header>
+  <aside class="sidebar" aria-label="章节目录">
+    <a class="identity" href="#overview"><span class="identity-mark" aria-hidden="true">P</span><span>概率论与<br>数理统计</span></a>
+    <p class="course">胡家信 · 课程笔记</p>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索笔记" aria-label="搜索全部笔记"><kbd>/</kbd></label>
+    <div class="nav-tabs" role="group" aria-label="目录类型"><button id="all-tab" aria-pressed="true">全部章节</button><button id="saved-tab" aria-pressed="false">收藏</button></div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-footer"><a href="../../">返回个人主页</a><span id="updated"></span></div>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="关闭目录"></button>
+  <main id="main" tabindex="-1">
+    <div class="reading-meta" id="reading-meta"></div>
+    <h1 id="entry-title"></h1>
+    <article id="content"></article>
+    <nav class="pagination" aria-label="前后小节"><button id="previous"></button><button id="next"></button></nav>
+  </main>
+  <aside class="outline" aria-label="本节内容"><span class="outline-label">本节内容</span><nav id="outline"></nav><a class="back-top" href="#" id="back-top">回到顶部</a></aside>
+  <noscript>请允许浏览器运行 JavaScript 以阅读笔记。</noscript>
+</body>
+</html>
